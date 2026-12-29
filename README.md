@@ -8,7 +8,7 @@
 Password Generator
 </h1>
 
-<h2 align="center">A retro-styled terminal password generator that creates memorable yet secure passwords.</h2>
+<h2 align="center">Generate a passphrase or an exact-length password in your browser.</h2>
 
 <div align="center">
 
@@ -20,12 +20,7 @@ Password Generator
 
 <br />
 
-<div>
-<img src="images/PasswordGeneratorScreenshot.png" alt="Password Generator Screenshot" width="800" style="border-radius: 16px; box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(255, 255, 255, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.2); transform: perspective(1000px) rotateX(2deg); transition: transform 0.3s ease;">
-</div>
-
->**New!**
->Now with a real-time password strength indicator and custom separators!
+![Desktop view of the passphrase generator with a synthetic result](images/PasswordGeneratorScreenshot.png)
 
 ---
 
@@ -43,59 +38,39 @@ Password Generator
 
 ## 📄 Overview
 
-A retro-styled terminal password generator that creates memorable yet secure passwords using random word combinations. This is a single-page application built with HTML, Tailwind CSS, and vanilla JavaScript.
-
-- **Customizable Passwords:** Adjust the number of words (from 1 to 10).
-- **Add Complexity:** Optionally include numbers, symbols, and capitalize each word.
-- **Custom Separator:** Define a custom character to separate the words (e.g., `_`, `-`, `.`).
-- **Secure Generation:** Uses the `window.crypto` API for cryptographically secure random values.
-- **Strength Indicator:** Real-time feedback on password strength (Weak, Medium, Strong).
-- **Copy to Clipboard:** Easily copy the generated password with a single click.
-- **Retro Aesthetic:** A fun, "hacker terminal" interface with a monospace font and green-on-black text.
+Choose **Passphrase** for words or **Characters** for a site with a length limit. The result updates as you edit. All scripts, icons and fonts are local.
 
 ## 🚀 Quick Start (Local Development)
 
-No build process or installation is required. To run the project locally:
+This repository is the static site. There is no build step. Run the following from the repository root and open [localhost](http://localhost:8000/) in a modern browser.
 
-1.  Clone the repository:
-    ```sh
-    git clone https://github.com/DochertyDev/Password-Generator.git
-    ```
-2.  Navigate to the project directory:
-    ```sh
-    cd Password-Generator
-    ```
-3.  Open the `index.html` file in any modern web browser.
+```sh
+python3 -m http.server 8000 --bind 127.0.0.1
+```
 
 ## ⚙️ Usage
 
-1.  **Navigate to the [Page URL](https://dochertydev.github.io/Password-Generator/)**.
-2.  **Adjust the Options:**
-    - **Words:** Set the number of words for your password.
-    - **Separator:** Enter the character to place between words.
-    - **Numbers:** Check this box to add a two-digit number to each word.
-    - **Symbols:** Check this box to add a special character to each word.
-    - **Capitalize:** Check this box to capitalize the first letter of each word.
-3.  **Generate:** Click the `> GENERATE PASSWORD` button.
-4.  **Copy:** The new password will appear in the output field. Click the `[COPY]` button to copy it to your clipboard.
+- **Passphrase** keeps the original 1–10 word range, with five words and two digits per word by default. Choose one separator, including a space. You can add a symbol to each word or capitalize its first letter.
+- **Characters** generates exactly 8–128 characters, defaulting to 20. Enable one or more of lowercase, uppercase, digits and symbols. Every enabled type is required and disabled types are excluded.
+- **New** draws another result. The eye button masks the display. **Copy password** copies the full result without the visual line breaks. If clipboard permission is unavailable, reveal the result and use manual copy.
 
 ## 🛠️ Technologies Used
 
--   **HTML5**
--   **Tailwind CSS** (via CDN)
--   **JavaScript (ES6+)**
--   **Google Fonts** (VT323)
+HTML, CSS and JavaScript with the Web Crypto and Clipboard APIs. DM Sans and IBM Plex Mono ship with their [DM Sans](fonts/DM-Sans-LICENSE.txt) and [Plex](fonts/Plex-LICENSE.txt) licenses.
+
+Run `node --test` with Node 22+ for generator tests. Run `python3 tests/browser.py` with Python Playwright and Chromium installed to test a clean copy of the static files under a project subpath.
 
 ## 🔒 Security Notes
 
-The password generator utilizes the `window.crypto` API for generating cryptographically secure random values, which is essential for creating strong and unpredictable passwords. As a client-side application, generated passwords are not transmitted or stored on any server, enhancing user privacy and security. Users are advised to practice good password hygiene, such as using unique passwords for different services and storing them securely.
+The generator uses `crypto.getRandomValues` and rejects excess values before mapping each draw to an index. Character mode rejects whole candidates that miss a required type. The page does not store results or send them to a server. Clipboard history and sync are controlled by your device.
+
+Each independent word draw has 605 possible outcomes (about 9.24 bits). A number has 90 possible outcomes, and a symbol has 25. A fixed separator and predictable capitalization add no random choices. The displayed count measures Unicode code points, not entropy or a prediction of time to compromise.
+
+The word range preserves existing settings. Character mode starts at eight for short site limits and caps at 128 to bound output and work per edit. These are compatibility limits. Eight digits, for example, allow only 100 million possible results. Prefer longer, unique results and keep them in a password manager. Never use the screenshot example.
 
 ## ❓ Troubleshooting
 
-This is a client-side, static web application with no complex dependencies or backend. Therefore, extensive troubleshooting is generally not required.
-
-**Issue**: The application does not load or function correctly.
-- **Solution**: Ensure you are opening the `index.html` file directly in a modern web browser. Clear your browser's cache if issues persist. Verify that JavaScript is enabled in your browser settings.
+Use HTTPS or localhost for clipboard access. If generation is unavailable, check that JavaScript and Web Crypto are available and that the static scripts are served alongside `index.html`.
 
 ## 🤝 Contributing
 
